@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Candidate {
+  id             String   @id @default(cuid())
+  name           String
+  role           String
+  score          Float
+  recommendation String
+  verdict        String
+  skills         String[]
+  createdAt      DateTime @default(now())
+}
