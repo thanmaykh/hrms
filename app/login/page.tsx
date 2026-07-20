@@ -49,7 +49,7 @@ export default function LoginPage() {
       password: "emp123",
       role: "Employee",
       name: "Employee User",
-      redirect: "/resume-analyzer",
+      redirect: "/employee",
     },
   ];
 

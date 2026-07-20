@@ -13,6 +13,8 @@ import {
   FileSearch,
   Trophy,
   LogOut,
+  Briefcase,
+  ClipboardList,
 } from "lucide-react";
 
 import { useAuth } from "@/context/AuthContext";
@@ -34,6 +36,7 @@ export default function Sidebar() {
 
   const links = [
 
+    // ADMIN DASHBOARD
     {
       href: "/dashboard",
       label: "Dashboard",
@@ -41,6 +44,15 @@ export default function Sidebar() {
       roles: ["Admin"],
     },
 
+    // EMPLOYEE DASHBOARD
+    {
+      href: "/employee",
+      label: "Employee Dashboard",
+      icon: LayoutDashboard,
+      roles: ["Employee"],
+    },
+
+    // CANDIDATES
     {
       href: "/candidates",
       label: "Candidates",
@@ -51,6 +63,29 @@ export default function Sidebar() {
       ],
     },
 
+    // JOB MANAGEMENT
+    {
+      href: "/jobs",
+      label: "Jobs Management",
+      icon: Briefcase,
+      roles: [
+        "Admin",
+        "Recruiter",
+      ],
+    },
+
+    // APPLICATIONS
+    {
+      href: "/applications",
+      label: "Applications",
+      icon: ClipboardList,
+      roles: [
+        "Admin",
+        "Recruiter",
+      ],
+    },
+
+    // RESUME ANALYZER
     {
       href: "/resume-analyzer",
       label: "Resume Analyzer",
@@ -62,6 +97,7 @@ export default function Sidebar() {
       ],
     },
 
+    // AI RANKING
     {
       href: "/ranking",
       label: "AI Ranking",
@@ -89,6 +125,7 @@ export default function Sidebar() {
           <p className="mt-2 text-gray-400">
             Enterprise Recruitment
           </p>
+
         </div>
 
         {/* USER INFO */}
@@ -105,6 +142,7 @@ export default function Sidebar() {
           <p className="mt-2 text-gray-400">
             {user.role}
           </p>
+
         </div>
 
         {/* NAV LINKS */}
@@ -142,9 +180,11 @@ export default function Sidebar() {
                   <span className="text-xl font-bold">
                     {link.label}
                   </span>
+
                 </Link>
               );
             })}
+
         </div>
 
         {/* LOGOUT */}
@@ -154,6 +194,7 @@ export default function Sidebar() {
             logout();
 
             router.push("/login");
+
           }}
           className="flex items-center justify-center gap-3 rounded-3xl bg-red-500/20 py-5 text-xl font-black text-red-300 transition hover:bg-red-500/30"
         >
@@ -163,7 +204,9 @@ export default function Sidebar() {
           Logout
 
         </button>
+
       </div>
+
     </aside>
   );
 }

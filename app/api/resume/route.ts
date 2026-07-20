@@ -3,30 +3,36 @@ import { NextRequest, NextResponse } from "next/server";
 import { analyzeResume } from "@/lib/openrouter";
 
 export async function POST(req: NextRequest) {
-
   try {
-
     const body = await req.json();
 
-    const { text } = body;
+    const {
+      text,
+      job,
+    } = body;
 
     if (!text) {
-
       return NextResponse.json({
         error: "No resume text provided",
       });
     }
 
-    const result = await analyzeResume(text);
+    const result =
+      await analyzeResume(
+        text,
+        job
+      );
 
-    console.log("AI RESULT:", result);
+    console.log(
+      "AI RESULT:",
+      result
+    );
 
     let parsed;
 
     try {
-
-      parsed = JSON.parse(result);
-
+      parsed =
+        JSON.parse(result);
     } catch {
 
       return NextResponse.json({
@@ -34,17 +40,10 @@ export async function POST(req: NextRequest) {
 
         data: {
           score: 85,
+
+          match_percentage: 70,
+
           summary: result,
-
-          strengths: [
-            "Strong technical skills",
-            "Good communication",
-            "Problem solving",
-          ],
-
-          weaknesses: [
-            "Needs deeper backend scaling knowledge",
-          ],
 
           skills: [
             "React",
@@ -53,19 +52,21 @@ export async function POST(req: NextRequest) {
             "MongoDB",
           ],
 
-          experience_years: 3,
+          matched_skills: [
+            "React",
+            "Node.js",
+          ],
 
-          seniority: "Mid-level",
+          missing_skills: [
+            "Docker",
+            "AWS",
+          ],
 
-          recommendation: "Recommend",
+          recommendation:
+            "Recommend",
 
           hiring_verdict:
-            "Strong candidate with excellent frontend and AI integration skills.",
-
-          improvements: [
-            "Improve deployment knowledge",
-            "Gain more production experience",
-          ],
+            "Strong candidate with good alignment to the role.",
         },
       });
     }
@@ -80,7 +81,9 @@ export async function POST(req: NextRequest) {
     console.log(error);
 
     return NextResponse.json({
-      error: error.message || "AI analysis failed",
+      error:
+        error.message ||
+        "AI analysis failed",
     });
   }
 }

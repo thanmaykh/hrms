@@ -1,19 +1,50 @@
 generator client {
-  provider = "prisma-client-js"
+provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+provider = "postgresql"
+url      = env("DATABASE_URL")
 }
 
 model Candidate {
-  id             String   @id @default(cuid())
-  name           String
-  role           String
-  score          Float
-  recommendation String
-  verdict        String
-  skills         String[]
-  createdAt      DateTime @default(now())
+id             String   @id @default(cuid())
+name           String
+role           String
+score          Float
+recommendation String
+verdict        String
+skills         String[]
+createdAt      DateTime @default(now())
+}
+
+model Job {
+id           String        @id @default(cuid())
+title        String
+department   String
+description  String
+skills       String[]
+createdAt    DateTime      @default(now())
+
+applications Application[]
+}
+
+model Application {
+id          String   @id @default(cuid())
+
+jobId       String
+job         Job      @relation(fields: [jobId], references: [id])
+
+applicant   String
+email       String
+
+resumeText  String
+
+score       Float
+
+matchScore  Float
+
+status      String   @default("Pending")
+
+createdAt   DateTime @default(now())
 }
